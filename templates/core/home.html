@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  {% if slides %}
+    {% for s in slides %}
+    <div class="hero-slide{% if forloop.first %} active{% endif %}">
+      <div class="hero-bg {% if not s.image %}art-{% cycle '1' '2' '3' %}{% endif %}" {% if s.image %}style="background-image:url('{{ s.image.url }}')"{% endif %}></div>
+      {% if not s.image %}{% include "partials/hero_art.html" %}{% endif %}
+      <div class="container hero-content">
+        {% if s.eyebrow %}<div class="eyebrow">{{ s.eyebrow }}</div>{% endif %}
+        <h1>{{ s.title }}</h1>
+        {% if s.subtitle %}<p>{{ s.subtitle }}</p>{% endif %}
+        <div class="hero-actions">
+          <a href="{{ s.button_link }}" class="btn btn-primary">{{ s.button_text }} {% include "partials/icon.html" with name='arrow' %}</a>
+          <a href="{% url 'core:quote' %}" class="btn btn-outline">Free Design Consultation</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="hero-slide active">
+      <div class="hero-bg art-1"></div>{% include "partials/hero_art.html" %}
+      <div class="container hero-content">
+        <div class="eyebrow">Now launching · Modular Kitchens</div>
+        <h1>Kitchens crafted with <span class="accent">precision</span>, built for life.</h1>
+        <p>Designer modular kitchens, wardrobes and complete interiors – manufactured in-house and installed by experts.</p>
+        <div class="hero-actions">
+          <a href="{% url 'core:service' 'modular-kitchens' %}" class="btn btn-primary">Explore Kitchens {% include "partials/icon.html" with name='arrow' %}</a>
+          <a href="{% url 'core:quote' %}" class="btn btn-outline">Free Design Consultation</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-bg art-2"></div>{% include "partials/hero_art.html" %}
+      <div class="container hero-content">
+        <div class="eyebrow">Interior Design</div>
+        <h1>Interiors that tell <span class="accent">your story</span>.</h1>
+        <p>Turnkey home and office interiors – from concept and 3D design to on-time handover.</p>
+        <div class="hero-actions">
+          <a href="{% url 'portfolio:list' %}" class="btn btn-primary">See Our Projects {% include "partials/icon.html" with name='arrow' %}</a>
+          <a href="{% url 'core:quote' %}" class="btn btn-outline">Free Design Consultation</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-bg art-3"></div>{% include "partials/hero_art.html" %}
+      <div class="container hero-content">
+        <div class="eyebrow">Government & Institutional</div>
+        <h1>Trusted furniture supplier for <span class="accent">government</span> & institutions.</h1>
+        <p>Specification-compliant furniture for departments, PSUs, schools and hospitals – delivered on schedule.</p>
+        <div class="hero-actions">
+          <a href="{% url 'core:service' 'government-supply' %}" class="btn btn-primary">Government Supply {% include "partials/icon.html" with name='arrow' %}</a>
+          <a href="{% url 'catalog:brochures' %}" class="btn btn-outline">Download Catalog</a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="hero-dots">
+    {% if slides %}{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>{% endfor %}
+    {% else %}<button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button>{% endif %}
+  </div>
+
+  <div class="hero-strip">
+    <div class="container">
+      <div>{% include "partials/icon.html" with name='ruler' %}<span><strong>Free site visit</strong>Measure & consult</span></div>
+      <div>{% include "partials/icon.html" with name='layers' %}<span><strong>3D design</strong>See it before we build</span></div>
+      <div>{% include "partials/icon.html" with name='shield' %}<span><strong>Up to 10-yr warranty</strong>On carcass & hardware</span></div>
+      <div>{% include "partials/icon.html" with name='truck' %}<span><strong>On-time delivery</strong>Factory-finished</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>One partner for kitchens, interiors & institutional furniture</h2>
+      <p>Whether it’s your family kitchen or a 500-seat government office, we design, make and install it.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for slug, s in services.items %}
+      <article class="service-card reveal">
+        <div class="service-icon">{% include "partials/icon.html" with name=s.icon %}</div>
+        <span class="tag">{{ s.eyebrow }}</span>
+        <h3 style="margin-top:12px">{{ s.title }}</h3>
+        <p>{{ s.intro|truncatewords:22 }}</p>
+        <ul>{% for f in s.features|slice:":3" %}<li>{{ f.0 }}</li>{% endfor %}</ul>
+        <a href="{% url 'core:service' slug %}" class="link-arrow">Learn more {% include "partials/icon.html" with name='arrow' %}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section-alt">
+  <div class="container split">
+    <div class="collage reveal">
+      {% include "partials/img.html" with src=None alt="Our workshop & showroom" kind="kitchen" icon="kitchen" %}
+      <div class="collage-badge"><strong><span data-count="15">15</span>+</strong>Years of furniture & interior expertise</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About FURNEDGE</div>
+      <h2>Where craftsmanship meets the cutting edge.</h2>
+      <p class="muted">FURNEDGE is the modular kitchen and interiors brand of Brij Enterprises – a trusted supplier of furniture to government departments and institutions. We bring the same discipline of quality, specifications and deadlines to every home we design.</p>
+      <ul class="check-list">
+        <li>{% include "partials/icon.html" with name='check' %}In-house design & manufacturing</li>
+        <li>{% include "partials/icon.html" with name='check' %}Transparent, itemised quotes</li>
+        <li>{% include "partials/icon.html" with name='check' %}Branded, soft-close hardware</li>
+        <li>{% include "partials/icon.html" with name='check' %}Dedicated project manager</li>
+      </ul>
+      <a href="{% url 'core:about' %}" class="btn btn-outline">Our Story {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+  </div>
+  <div class="container" style="margin-top:80px">
+    <div class="stats reveal">
+      <div class="stat"><strong><span data-count="1200">1,200</span><em>+</em></strong><span>Projects delivered</span></div>
+      <div class="stat"><strong><span data-count="350">350</span><em>+</em></strong><span>Modular kitchens</span></div>
+      <div class="stat"><strong><span data-count="60">60</span><em>+</em></strong><span>Government & institutional clients</span></div>
+      <div class="stat"><strong><span data-count="98">98</span><em>%</em></strong><span>Happy customers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+{% if categories %}
+<section class="section">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <div class="section-head">
+        <div class="eyebrow">Our Catalog</div>
+        <h2>Shop by category</h2>
+      </div>
+      <a href="{% url 'catalog:list' %}" class="btn btn-outline">View Full Catalog {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for c in categories %}
+      <a href="{{ c.get_absolute_url }}" class="cat-tile reveal">
+        {% include "partials/img.html" with src=c.image alt=c.name kind="kitchen" icon="layers" %}
+        <div class="cat-tile-body">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.description }}</p>
+          <span class="link-arrow">Explore {% include "partials/icon.html" with name='arrow' %}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+{% if featured_products %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Bestsellers</div>
+      <h2>Featured designs</h2>
+      <p>Hand-picked favourites from our catalog. Every design can be customised to your size, colour and budget.</p>
+    </div>
+    <div class="grid grid-4 products-grid">
+      {% for p in featured_products %}<div class="reveal">{% include "partials/product_card.html" %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ PROCESS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>Your dream space in 4 simple steps</h2>
+    </div>
+    <div class="process reveal">
+      <div class="step"><div class="step-num">01</div><h3>Consult</h3><p>Free site visit, measurements and a chat about your needs and budget.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Design</h3><p>3D designs, material samples and a transparent, itemised quote.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Manufacture</h3><p>Precision production in our factory with multi-stage quality checks.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Install</h3><p>Fast, clean installation and handover – backed by warranty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+{% if featured_projects %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <div class="section-head">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Recent projects</h2>
+      </div>
+      <a href="{% url 'portfolio:list' %}" class="btn btn-outline">All Projects {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for pr in featured_projects %}<div class="reveal">{% include "partials/project_card.html" %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ TESTIMONIALS ============ -->
+{% if testimonials %}
+<section class="section">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <div class="section-head">
+        <div class="eyebrow">Testimonials</div>
+        <h2>What our clients say</h2>
+      </div>
+      <div class="slider-nav">
+        <button data-slider-prev="t" aria-label="Previous">{% include "partials/icon.html" with name='arrow-left' %}</button>
+        <button data-slider-next="t" aria-label="Next">{% include "partials/icon.html" with name='arrow' %}</button>
+      </div>
+    </div>
+    <div class="slider reveal" data-slider="t">
+      <div class="slider-track">
+        {% for t in testimonials %}{% include "partials/testimonial_card.html" %}{% endfor %}
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:34px"><a href="{% url 'core:testimonials' %}" class="link-arrow">Read all reviews & share yours {% include "partials/icon.html" with name='arrow' %}</a></p>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ CLIENTS ============ -->
+{% if clients %}
+<section class="section-sm section-alt">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:34px">
+      <div class="eyebrow">Trusted by</div>
+      <h2 style="font-size:1.6rem">Government departments, institutions & businesses</h2>
+    </div>
+    <div class="clients reveal">
+      {% for c in clients %}<div class="client" title="{{ c.name }}">{% if c.logo %}<img src="{{ c.logo.url }}" alt="{{ c.name }}">{% else %}{{ c.name }}{% endif %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ ENQUIRY ============ -->
+<section class="section" id="enquire">
+  <div class="container enquire-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Free consultation</div>
+      <h2>Let’s design something you’ll love.</h2>
+      <p class="muted">Share a few details and our designer will call you to schedule a free site visit. Prefer to talk now?</p>
+      <div class="contact-info" style="margin-top:26px">
+        <a class="info-item" href="tel:{{ site.phone_link }}"><div class="service-icon">{% include "partials/icon.html" with name='phone' %}</div><div><small>Call us</small><strong>{{ site.phone }}</strong></div></a>
+        <a class="info-item" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><div class="service-icon">{% include "partials/icon.html" with name='whatsapp' %}</div><div><small>WhatsApp</small><strong>Chat with a designer</strong></div></a>
+      </div>
+    </div>
+    <div class="reveal">{% url 'core:enquiry' as enquiry_url %}{% include "partials/enquiry_form.html" with action=enquiry_url %}</div>
+  </div>
+</section>
+
+{% endblock %}

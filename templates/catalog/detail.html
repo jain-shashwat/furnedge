@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · {{ site.brand }}{% endblock %}
+{% block description %}{{ product.short_description }}{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding:40px 0 34px">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin:0"><a href="{% url 'core:home' %}">Home</a><span><a href="{% url 'catalog:list' %}">Catalog</a></span><span><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></span><span>{{ product.name }}</span></nav>
+  </div>
+</section>
+
+<section class="section" style="padding-top:50px">
+  <div class="container detail">
+    <div>
+      <div class="gallery-main">
+        {% if product.image %}
+          <div class="media"><a href="{{ product.image.url }}" data-lightbox="product"><img src="{{ product.image.url }}" alt="{{ product.name }}" data-main-img></a></div>
+        {% else %}
+          {% include "partials/img.html" with src=None alt=product.name icon='layers' %}
+        {% endif %}
+      </div>
+      {% if product.image and product.gallery.all %}
+      <div class="thumbs">
+        <button class="active" data-thumb="{{ product.image.url }}"><img src="{{ product.image.url }}" alt=""></button>
+        {% for g in product.gallery.all %}
+        <button data-thumb="{{ g.image.url }}"><img src="{{ g.image.url }}" alt="{{ g.caption }}"></button>
+        <a href="{{ g.image.url }}" data-lightbox="product" hidden></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <span class="tag">{{ product.category.name }}</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.5rem);margin-top:14px">{{ product.name }}</h1>
+      <p class="muted" style="font-size:1.08rem">{{ product.short_description }}</p>
+      <div class="price" style="font-size:1.25rem">{{ product.price_note|default:"Price on request" }}</div>
+
+      {% if product.specs %}
+      <table class="spec-table">
+        {% for label, value in product.specs %}<tr><th>{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+      </table>
+      {% endif %}
+
+      <div class="detail-actions">
+        <a href="{% url 'core:quote' %}?product={{ product.slug }}" class="btn btn-primary">Get Quote for this Design {% include "partials/icon.html" with name='arrow' %}</a>
+        <a href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hi FURNEDGE, I am interested in '|urlencode }}{{ product.name|urlencode }}{% if product.code %}%20({{ product.code|urlencode }}){% endif %}" target="_blank" rel="noopener" class="btn btn-whatsapp">{% include "partials/icon.html" with name='whatsapp' %} Ask on WhatsApp</a>
+      </div>
+
+      <div class="assure">
+        <div>{% include "partials/icon.html" with name='ruler' %}Custom sizes</div>
+        <div>{% include "partials/icon.html" with name='shield' %}Warranty backed</div>
+        <div>{% include "partials/icon.html" with name='truck' %}Delivery & install</div>
+      </div>
+
+      {% if product.description %}
+      <div class="prose" style="margin-top:30px">
+        <h3>About this design</h3>
+        {{ product.description|linebreaks }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head"><div class="eyebrow">You may also like</div><h2>More in {{ product.category.name }}</h2></div>
+      <a href="{{ product.category.get_absolute_url }}" class="btn btn-outline">View all {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-4 products-grid">{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

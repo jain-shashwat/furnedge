@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{% if active %}{{ active.name }}{% else %}Product Catalog{% endif %} · {{ site.brand }}{% endblock %}
+{% block content %}
+{% if active %}
+  {% url 'catalog:list' as cat_url %}
+  {% include "partials/page_hero.html" with title=active.name eyebrow="Catalog" text=active.description crumb_parent="Catalog" crumb_parent_url=cat_url %}
+{% else %}
+  {% include "partials/page_hero.html" with title="Product Catalog" eyebrow="Our range" text="Browse our modular kitchens, wardrobes, living, office and institutional furniture. Every design is customisable – enquire for sizes, finishes and pricing." %}
+{% endif %}
+
+<section class="section">
+  <div class="container catalog-layout">
+    <aside class="sidebar">
+      <form class="search" method="get" role="search">
+        {% if active %}<input type="hidden" name="category" value="{{ active.slug }}">{% endif %}
+        <input type="search" name="q" value="{{ q }}" placeholder="Search products or codes…" aria-label="Search catalog">
+        <button type="submit" aria-label="Search">{% include "partials/icon.html" with name='search' %}</button>
+      </form>
+      <div class="side-box">
+        <h4>Categories</h4>
+        <div class="side-links">
+          <a href="{% url 'catalog:list' %}" class="{% if not active %}active{% endif %}">All products</a>
+          {% for c in categories %}<a href="{{ c.get_absolute_url }}" class="{% if active == c %}active{% endif %}">{{ c.name }} <small>{{ c.n }}</small></a>{% endfor %}
+        </div>
+      </div>
+      <div class="side-box">
+        <h4>Prefer a PDF?</h4>
+        <p class="muted" style="font-size:.9rem">Download our complete catalogs to share with family or your procurement team.</p>
+        <a href="{% url 'catalog:brochures' %}" class="btn btn-steel btn-sm btn-block">{% include "partials/icon.html" with name='download' %} Download Catalogs</a>
+      </div>
+      <div class="side-box">
+        <h4>Need help choosing?</h4>
+        <p class="muted" style="font-size:.9rem">Talk to a designer – free.</p>
+        <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm btn-block">{% include "partials/icon.html" with name='whatsapp' %} WhatsApp</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="catalog-top">
+        <span>Showing <strong style="color:#fff">{{ page.paginator.count }}</strong> product{{ page.paginator.count|pluralize }}{% if q %} for “{{ q }}”{% endif %}</span>
+        {% if q or active %}<a href="{% url 'catalog:list' %}" class="link-arrow">Clear filters</a>{% endif %}
+      </div>
+      {% if page.object_list %}
+      <div class="grid grid-3 products-grid">
+        {% for p in page.object_list %}<div class="reveal">{% include "partials/product_card.html" %}</div>{% endfor %}
+      </div>
+      {% if page.has_other_pages %}
+      <nav class="pagination" aria-label="Pages">
+        {% if page.has_previous %}<a href="?{% if active %}category={{ active.slug }}&{% endif %}{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.previous_page_number }}">‹</a>{% endif %}
+        {% for n in page.paginator.page_range %}
+          {% if n == page.number %}<span class="current">{{ n }}</span>
+          {% else %}<a href="?{% if active %}category={{ active.slug }}&{% endif %}{% if q %}q={{ q|urlencode }}&{% endif %}page={{ n }}">{{ n }}</a>{% endif %}
+        {% endfor %}
+        {% if page.has_next %}<a href="?{% if active %}category={{ active.slug }}&{% endif %}{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.next_page_number }}">›</a>{% endif %}
+      </nav>
+      {% endif %}
+      {% else %}
+      <div class="empty">
+        <h3>No products found</h3>
+        <p>Try a different search, or tell us what you’re looking for – we custom-build too.</p>
+        <a href="{% url 'core:quote' %}" class="btn btn-primary">Request Custom Design</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" with cta_title="Didn’t find exactly what you need?" cta_text="Everything we make can be customised. Share your idea and we’ll design it for you." %}
+{% endblock %}

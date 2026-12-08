@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Testimonials · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="Client Testimonials" eyebrow="Reviews" text="Real words from homeowners, businesses and government clients we’ve had the pleasure to work with." %}
+
+<section class="section">
+  <div class="container">
+    <div class="chips">
+      <a href="{% url 'core:testimonials' %}" class="chip {% if not active_type %}active{% endif %}">All</a>
+      {% for val, label in types %}<a href="?type={{ val }}" class="chip {% if active_type == val %}active{% endif %}">{{ label }}</a>{% endfor %}
+    </div>
+    {% if testimonials %}
+    <div class="grid grid-3">{% for t in testimonials %}<div class="reveal">{% include "partials/testimonial_card.html" %}</div>{% endfor %}</div>
+    {% else %}
+    <div class="empty">No reviews in this category yet – be the first to share yours below!</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt" id="review">
+  <div class="container enquire-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Share your experience</div>
+      <h2>Worked with us? We’d love your feedback.</h2>
+      <p class="muted">Your review helps other families and organisations choose with confidence. Reviews appear on the site after a quick check by our team.</p>
+    </div>
+    <form method="post" class="form-card reveal" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field"><label for="{{ form.name.id_for_label }}">Name <span class="req">*</span></label>{{ form.name }}{{ form.name.errors }}</div>
+        <div class="field"><label for="{{ form.designation.id_for_label }}">About you</label>{{ form.designation }}</div>
+        <div class="field"><label for="{{ form.project_type.id_for_label }}">Project type</label>{{ form.project_type }}</div>
+        <div class="field">
+          <label>Rating</label>
+          <div class="rating-input">
+            {% for v in "54321" %}
+            <input type="radio" name="rating" id="r{{ v }}" value="{{ v }}" {% if form.rating.value|stringformat:"s" == v or not form.rating.value and v == "5" %}checked{% endif %}>
+            <label for="r{{ v }}" title="{{ v }} stars">{% include "partials/icon.html" with name='star' %}</label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="field full"><label for="{{ form.message.id_for_label }}">Your review <span class="req">*</span></label>{{ form.message }}{{ form.message.errors }}</div>
+        <div class="full"><button class="btn btn-primary btn-block" type="submit">Submit Review {% include "partials/icon.html" with name='arrow' %}</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="Contact Us" eyebrow="Get in touch" text="Visit our showroom, call us, or send a message – we usually respond within a few hours." %}
+
+<section class="section">
+  <div class="container enquire-wrap" style="align-items:start">
+    <div class="contact-info reveal">
+      <a class="info-item" href="tel:{{ site.phone_link }}"><div class="service-icon">{% include "partials/icon.html" with name='phone' %}</div><div><small>Phone</small><strong>{{ site.phone }}</strong></div></a>
+      <a class="info-item" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><div class="service-icon">{% include "partials/icon.html" with name='whatsapp' %}</div><div><small>WhatsApp</small><strong>Chat with us instantly</strong></div></a>
+      <a class="info-item" href="mailto:{{ site.email }}"><div class="service-icon">{% include "partials/icon.html" with name='mail' %}</div><div><small>Email</small><strong>{{ site.email }}</strong></div></a>
+      <div class="info-item"><div class="service-icon">{% include "partials/icon.html" with name='pin' %}</div><div><small>Showroom</small><strong>{{ site.address }}</strong></div></div>
+      <div class="info-item"><div class="service-icon">{% include "partials/icon.html" with name='clock' %}</div><div><small>Working hours</small><strong>{{ site.hours }}</strong></div></div>
+    </div>
+    <div class="reveal">
+      <h2 style="font-size:1.7rem">Send us a message</h2>
+      {% include "partials/enquiry_form.html" with button="Send Message" %}
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-top:0">
+  <div class="container">
+    <div class="map reveal">
+      <iframe title="Showroom location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q={{ site.map_embed_query|urlencode }}&z=12&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+{% endblock %}

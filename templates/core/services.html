@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Services · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="Our Services" eyebrow="What we do" text="Modular kitchens, complete interior design and government & institutional furniture supply – all under one roof." %}
+
+{% for slug, s in services.items %}
+<section class="section {% cycle '' 'section-alt' %}">
+  <div class="container split">
+    <div class="reveal" {% if forloop.counter|divisibleby:2 %}style="order:2"{% endif %}>
+      <div class="eyebrow">{{ s.eyebrow }}</div>
+      <h2>{{ s.title }}</h2>
+      <p class="muted">{{ s.intro }}</p>
+      <ul class="check-list">{% for f in s.features|slice:":4" %}<li>{% include "partials/icon.html" with name='check' %}{{ f.0 }}</li>{% endfor %}</ul>
+      <div class="hero-actions">
+        <a href="{% url 'core:service' slug %}" class="btn btn-primary">Explore {{ s.title }} {% include "partials/icon.html" with name='arrow' %}</a>
+        <a href="{% url 'core:quote' %}?type={{ s.enquiry_type }}" class="btn btn-outline">Enquire</a>
+      </div>
+    </div>
+    <div class="collage reveal">{% include "partials/img.html" with src=None alt=s.title kind=s.sector icon=s.icon %}</div>
+  </div>
+</section>
+{% endfor %}
+
+{% include "partials/cta.html" %}
+{% endblock %}

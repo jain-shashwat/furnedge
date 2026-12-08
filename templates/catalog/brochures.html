@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Download Catalogs · {{ site.brand }}{% endblock %}
+{% block content %}
+{% url 'catalog:list' as cat_url %}
+{% include "partials/page_hero.html" with title="Download Catalogs" eyebrow="PDF Brochures" text="Download our latest product catalogs – perfect for sharing with family, architects or your procurement committee." crumb_parent="Catalog" crumb_parent_url=cat_url %}
+
+<section class="section">
+  <div class="container">
+    {% if brochures %}
+    <div class="grid grid-2">
+      {% for b in brochures %}
+      <div class="card brochure reveal">
+        {% include "partials/img.html" with src=b.cover alt="PDF" kind="kitchen" icon="book" %}
+        <div style="flex:1">
+          <h3>{{ b.title }}</h3>
+          <p class="muted" style="font-size:.92rem;margin-bottom:12px">{{ b.description }}{% if b.pages %} · {{ b.pages }} pages{% endif %}</p>
+          {% if b.file %}
+            <a href="{{ b.file.url }}" class="btn btn-primary btn-sm" download>{% include "partials/icon.html" with name='download' %} Download PDF</a>
+            <a href="{{ b.file.url }}" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View</a>
+          {% else %}
+            <a href="{% url 'core:quote' %}?type=product" class="btn btn-outline btn-sm">Request by email / WhatsApp</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">Catalogs will be available here soon. <a class="accent" href="{% url 'core:contact' %}">Contact us</a> to receive one directly.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Browse online</div>
+      <h2>Or explore the catalog right here</h2>
+      <p>Filter by category, search by code and enquire on any product in one tap.</p>
+    </div>
+    <div style="text-align:center"><a href="{% url 'catalog:list' %}" class="btn btn-primary">Open Online Catalog {% include "partials/icon.html" with name='arrow' %}</a></div>
+  </div>
+</section>
+{% endblock %}

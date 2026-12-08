@@ -1,0 +1,18 @@
+{% comment %}Usage: include "partials/enquiry_form.html" with action=url next=request.path button="..."{% endcomment %}
+<form method="post" action="{{ action|default:'' }}" class="form-card" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next|default:request.path }}">
+  {{ form.product }}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="form-grid">
+    <div class="field"><label for="{{ form.name.id_for_label }}">Name <span class="req">*</span></label>{{ form.name }}{{ form.name.errors }}</div>
+    <div class="field"><label for="{{ form.phone.id_for_label }}">Phone <span class="req">*</span></label>{{ form.phone }}{{ form.phone.errors }}</div>
+    <div class="field"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+    <div class="field"><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}</div>
+    <div class="field"><label for="{{ form.enquiry_type.id_for_label }}">I am interested in</label>{{ form.enquiry_type }}</div>
+    <div class="field"><label for="{{ form.budget.id_for_label }}">Budget</label>{{ form.budget }}</div>
+    <div class="field full"><label for="{{ form.message.id_for_label }}">Your requirement</label>{{ form.message }}</div>
+    <div class="full"><button class="btn btn-primary btn-block" type="submit">{{ button|default:"Book Free Consultation" }} {% include "partials/icon.html" with name='arrow' %}</button></div>
+  </div>
+  <p class="form-note">We respect your privacy. No spam – a designer will call you within 24 hours.</p>
+</form>

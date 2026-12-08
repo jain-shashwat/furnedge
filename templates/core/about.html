@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}About Us · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="About FURNEDGE" eyebrow="Our story" text="A Brij Enterprises venture – bringing years of government furniture supply and interior design experience to modular kitchens." %}
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <div class="eyebrow">Who we are</div>
+      <h2>Built on trust. Driven by design.</h2>
+      <p class="muted">Brij Enterprises has spent years supplying durable, specification-compliant furniture to government departments, PSUs and institutions – where quality, documentation and deadlines are non-negotiable.</p>
+      <p class="muted">Alongside, our founder has designed homes and offices as an interior designer, learning what families truly need from their spaces. <strong style="color:#fff">FURNEDGE</strong> brings both worlds together: institutional-grade build quality with thoughtful, personal design – starting with modular kitchens.</p>
+      <ul class="check-list">
+        <li>{% include "partials/icon.html" with name='check' %}Government & institutional supplier</li>
+        <li>{% include "partials/icon.html" with name='check' %}Practising interior designer</li>
+        <li>{% include "partials/icon.html" with name='check' %}In-house manufacturing</li>
+        <li>{% include "partials/icon.html" with name='check' %}End-to-end project management</li>
+      </ul>
+    </div>
+    <div class="collage reveal">
+      {% include "partials/img.html" with src=None alt="Founder / team photo" kind="interior" icon="users" %}
+      <div class="collage-badge"><strong>FE</strong>Furniture · Edge · Excellence</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What drives us</div>
+      <h2>Our values</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="feature reveal"><div class="feature-num">{% include "partials/icon.html" with name='award' %}</div><div><h3>Quality first</h3><p>The same material and QC standards we follow for government supply go into every home.</p></div></div>
+      <div class="feature reveal"><div class="feature-num">{% include "partials/icon.html" with name='users' %}</div><div><h3>Customer at the centre</h3><p>Clear communication, honest pricing and a single point of contact from start to finish.</p></div></div>
+      <div class="feature reveal"><div class="feature-num">{% include "partials/icon.html" with name='clock' %}</div><div><h3>On-time, every time</h3><p>Planned production schedules and disciplined site execution to meet committed dates.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><strong><span data-count="15">15</span><em>+</em></strong><span>Years of experience</span></div>
+      <div class="stat"><strong><span data-count="1200">1,200</span><em>+</em></strong><span>Projects delivered</span></div>
+      <div class="stat"><strong><span data-count="60">60</span><em>+</em></strong><span>Institutional clients</span></div>
+      <div class="stat"><strong><span data-count="25">25</span><em>+</em></strong><span>Cities served</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our businesses</div>
+      <h2>Three verticals, one standard</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for slug, s in services.items %}
+      <a href="{% url 'core:service' slug %}" class="service-card reveal">
+        <div class="service-icon">{% include "partials/icon.html" with name=s.icon %}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.intro|truncatewords:24 }}</p>
+        <span class="link-arrow">Learn more {% include "partials/icon.html" with name='arrow' %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if clients %}
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:34px"><div class="eyebrow">Trusted by</div></div>
+    <div class="clients reveal">{% for c in clients %}<div class="client">{% if c.logo %}<img src="{{ c.logo.url }}" alt="{{ c.name }}">{% else %}{{ c.name }}{% endif %}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta.html" %}
+{% endblock %}

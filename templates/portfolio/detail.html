@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} · {{ site.brand }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block content %}
+{% url 'portfolio:list' as proj_url %}
+{% include "partials/page_hero.html" with title=project.title eyebrow=project.get_sector_display text=project.summary crumb_parent="Projects" crumb_parent_url=proj_url %}
+
+<section class="section" style="padding-top:60px">
+  <div class="container">
+    <div class="cover-img">
+      {% if project.cover_image %}
+        <div class="media"><a href="{{ project.cover_image.url }}" data-lightbox="project"><img src="{{ project.cover_image.url }}" alt="{{ project.title }}"></a></div>
+      {% else %}
+        {% include "partials/img.html" with src=None alt=project.title kind=project.sector icon=project.sector %}
+      {% endif %}
+    </div>
+
+    <div class="facts-bar">
+      {% for label, value in project.facts %}<div><small>{{ label }}</small><strong>{{ value }}</strong></div>{% endfor %}
+    </div>
+
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <h2>About the project</h2>
+        {{ project.description|default:project.summary|linebreaks }}
+      </div>
+      <div>
+        {% if project.scope %}
+        <div class="side-box" style="margin-bottom:20px"><h4>Scope of work</h4><p style="margin:0;color:#C9D3E3">{{ project.scope }}</p></div>
+        {% endif %}
+        <div class="side-box">
+          <h4>Planning something similar?</h4>
+          <p class="muted" style="font-size:.92rem">Get a free consultation and estimate for your project.</p>
+          <a href="{% url 'core:quote' %}" class="btn btn-primary btn-block">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+
+    {% if project.images.all %}
+    <h2 style="margin-top:70px">Project gallery</h2>
+    <div class="masonry">
+      {% for im in project.images.all %}<a href="{{ im.image.url }}" data-lightbox="project"><img src="{{ im.image.url }}" alt="{{ im.caption|default:project.title }}" loading="lazy"></a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if more %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head"><div class="eyebrow">More work</div><h2>Similar projects</h2></div>
+      <a href="{% url 'portfolio:list' %}" class="btn btn-outline">All Projects {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-3">{% for pr in more %}{% include "partials/project_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

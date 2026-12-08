@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Our Projects · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="Our Projects" eyebrow="Portfolio" text="A catalog of our completed work – modular kitchens, homes, offices and government & institutional supply projects." %}
+
+<section class="section">
+  <div class="container">
+    <div class="chips">
+      <a href="{% url 'portfolio:list' %}" class="chip {% if not active_sector %}active{% endif %}">All ({{ total }})</a>
+      {% for val, label in sectors %}<a href="?sector={{ val }}" class="chip {% if active_sector == val %}active{% endif %}">{{ label }}</a>{% endfor %}
+    </div>
+    {% if projects %}
+    <div class="grid grid-3">{% for pr in projects %}<div class="reveal">{% include "partials/project_card.html" %}</div>{% endfor %}</div>
+    {% else %}
+    <div class="empty">No projects in this category yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% include "partials/cta.html" with cta_title="Want results like these?" %}
+{% endblock %}

@@ -1,0 +1,12 @@
+<a href="{{ p.get_absolute_url }}" class="card product-card">
+  <div style="position:relative">
+    {% if p.is_featured %}<span class="tag badge-floating">Bestseller</span>{% endif %}
+    {% include "partials/img.html" with src=p.image alt=p.name kind=p.category.slug icon='layers' %}
+  </div>
+  <div class="card-body">
+    <span class="code">{{ p.category.name }}{% if p.code %} · {{ p.code }}{% endif %}</span>
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.short_description }}</p>
+    <div class="card-meta"><span class="price">{{ p.price_note|default:"Price on request" }}</span><span class="link-arrow">View {% include "partials/icon.html" with name='arrow' %}</span></div>
+  </div>
+</a>

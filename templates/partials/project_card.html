@@ -1,0 +1,15 @@
+<a href="{{ pr.get_absolute_url }}" class="card project-card">
+  <div style="position:relative">
+    <span class="tag badge-floating">{{ pr.get_sector_display }}</span>
+    {% include "partials/img.html" with src=pr.cover_image alt=pr.title kind=pr.sector icon=pr.sector %}
+  </div>
+  <div class="card-body">
+    <h3>{{ pr.title }}</h3>
+    <p>{{ pr.summary }}</p>
+    <div class="facts">
+      {% if pr.location %}<span>{% include "partials/icon.html" with name='pin' %}{{ pr.location }}</span>{% endif %}
+      {% if pr.year %}<span>{% include "partials/icon.html" with name='calendar' %}{{ pr.year }}</span>{% endif %}
+      {% if pr.area %}<span>{% include "partials/icon.html" with name='ruler' %}{{ pr.area }}</span>{% endif %}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} · {{ site.brand }}{% endblock %}
+{% block description %}{{ service.intro }}{% endblock %}
+{% block content %}
+{% url 'core:services' as services_url %}
+{% include "partials/page_hero.html" with title=service.title eyebrow=service.eyebrow text=service.headline crumb_parent="Services" crumb_parent_url=services_url %}
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <div class="eyebrow">Overview</div>
+      <h2>{{ service.headline }}</h2>
+      <p class="muted">{{ service.intro }}</p>
+      <div class="hero-actions" style="margin-top:26px">
+        <a href="#enquire" class="btn btn-primary">Get a Free Quote {% include "partials/icon.html" with name='arrow' %}</a>
+        <a href="{% url 'catalog:brochures' %}" class="btn btn-outline">{% include "partials/icon.html" with name='download' %} Catalog</a>
+      </div>
+    </div>
+    <div class="collage reveal">{% include "partials/img.html" with src=None alt=service.title kind=service.sector icon=service.icon %}</div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why choose us</div>
+      <h2>What you get with FURNEDGE</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for f in service.features %}
+      <div class="feature reveal"><div class="feature-num">{{ forloop.counter|stringformat:"02d" }}</div><div><h3>{{ f.0 }}</h3><p>{{ f.1 }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Process</div>
+      <h2>How we work</h2>
+    </div>
+    <div class="process reveal">
+      {% for st in service.steps %}<div class="step"><div class="step-num">{{ forloop.counter|stringformat:"02d" }}</div><h3>{{ st.0 }}</h3><p>{{ st.1 }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if products %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <div class="section-head"><div class="eyebrow">From the catalog</div><h2>Popular choices</h2></div>
+      <a href="{% url 'catalog:list' %}" class="btn btn-outline">Full Catalog {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-4 products-grid">{% for p in products %}<div class="reveal">{% include "partials/product_card.html" %}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="section">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <div class="section-head"><div class="eyebrow">Portfolio</div><h2>Related projects</h2></div>
+      <a href="{% url 'portfolio:list' %}?sector={{ service.sector }}" class="btn btn-outline">More Projects {% include "partials/icon.html" with name='arrow' %}</a>
+    </div>
+    <div class="grid grid-3">{% for pr in projects %}<div class="reveal">{% include "partials/project_card.html" %}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><div class="eyebrow">Client stories</div><h2>Hear it from our clients</h2></div>
+    <div class="grid grid-3">{% for t in testimonials %}<div class="reveal">{% include "partials/testimonial_card.html" %}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" id="enquire">
+  <div class="container enquire-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Talk to us</div>
+      <h2>Get a free quote for {{ service.title|lower }}</h2>
+      <p class="muted">Tell us about your requirement and we’ll get back within 24 hours with next steps.</p>
+      <ul class="check-list" style="grid-template-columns:1fr">
+        <li>{% include "partials/icon.html" with name='check' %}No-obligation consultation</li>
+        <li>{% include "partials/icon.html" with name='check' %}Transparent, itemised pricing</li>
+        <li>{% include "partials/icon.html" with name='check' %}Dedicated project manager</li>
+      </ul>
+    </div>
+    <div class="reveal">{% url 'core:enquiry' as enquiry_url %}{% include "partials/enquiry_form.html" with action=enquiry_url button="Request a Quote" %}</div>
+  </div>
+</section>
+{% endblock %}

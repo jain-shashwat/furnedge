@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Get a Free Quote · {{ site.brand }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="Get a Free Quote" eyebrow="Free consultation" text="Tell us what you need. Our designer will call you, schedule a free site visit and share a detailed, transparent estimate." %}
+
+<section class="section">
+  <div class="container enquire-wrap" style="align-items:start">
+    <div class="reveal">
+      {% if product %}
+      <div class="card" style="margin-bottom:26px">
+        <div style="display:flex;gap:18px;align-items:center;padding:16px">
+          <div style="width:110px;flex-shrink:0;border-radius:10px;overflow:hidden">{% include "partials/img.html" with src=product.image alt=product.name icon='layers' %}</div>
+          <div><span class="tag">Enquiring about</span><h3 style="margin:8px 0 2px">{{ product.name }}</h3><span class="muted" style="font-size:.88rem">{{ product.category.name }}{% if product.code %} · {{ product.code }}{% endif %}</span></div>
+        </div>
+      </div>
+      {% endif %}
+      <div class="eyebrow">What happens next</div>
+      <h2>Simple, no-pressure process</h2>
+      <div class="grid" style="gap:16px;margin-top:20px">
+        <div class="feature"><div class="feature-num">01</div><div><h3>We call you</h3><p>Within 24 hours to understand your requirement.</p></div></div>
+        <div class="feature"><div class="feature-num">02</div><div><h3>Free site visit</h3><p>Measurements, material samples and ideas – at your convenience.</p></div></div>
+        <div class="feature"><div class="feature-num">03</div><div><h3>3D design & quote</h3><p>A detailed design and itemised estimate. No hidden costs.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal">{% include "partials/enquiry_form.html" with button="Request My Free Quote" %}</div>
+  </div>
+</section>
+{% endblock %}

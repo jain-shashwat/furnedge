@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FURNEDGE">
+  <rect width="64" height="64" rx="12" fill="#1F3864"/>
+  <rect x="17" y="13" width="8" height="38" rx="1.5" fill="#FFFFFF"/>
+  <rect x="17" y="13" width="31" height="8" rx="1.5" fill="#FFFFFF"/>
+  <rect x="17" y="30" width="23" height="7" rx="1.5" fill="#C8862B"/>
+</svg>

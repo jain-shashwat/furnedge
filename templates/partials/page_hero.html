@@ -1,0 +1,8 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a>{% if crumb_parent %}<span><a href="{{ crumb_parent_url }}">{{ crumb_parent }}</a></span>{% endif %}<span>{{ title }}</span></nav>
+    {% if eyebrow %}<div class="eyebrow">{{ eyebrow }}</div>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if text %}<p>{{ text }}</p>{% endif %}
+  </div>
+</section>

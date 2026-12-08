@@ -1,0 +1,10 @@
+<article class="t-card">
+  <span class="quote-icon">{% include "partials/icon.html" with name='quote' %}</span>
+  <div class="stars" aria-label="{{ t.rating }} out of 5 stars">{% for s in t.stars %}{% include "partials/icon.html" with name='star' %}{% endfor %}</div>
+  <blockquote>“{{ t.message }}”</blockquote>
+  {% if t.video_url %}<a class="link-arrow" href="{{ t.video_url }}" target="_blank" rel="noopener">Watch video review {% include "partials/icon.html" with name='arrow' %}</a>{% endif %}
+  <div class="t-person">
+    <div class="avatar">{% if t.photo %}<img src="{{ t.photo.url }}" alt="{{ t.name }}">{% else %}{{ t.initials }}{% endif %}</div>
+    <div><strong>{{ t.name }}</strong><span>{{ t.designation|default:t.get_project_type_display }}</span></div>
+  </div>
+</article>

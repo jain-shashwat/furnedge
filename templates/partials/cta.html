@@ -1,0 +1,14 @@
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>{{ cta_title|default:"Ready to design your dream space?" }}</h2>
+        <p>{{ cta_text|default:"Book a free site visit and 3D design consultation with our team." }}</p>
+      </div>
+      <div class="hero-actions">
+        <a href="{% url 'core:quote' %}" class="btn btn-primary">Get a Free Quote {% include "partials/icon.html" with name='arrow' %}</a>
+        <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn btn-whatsapp">{% include "partials/icon.html" with name='whatsapp' %} WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
